@@ -4,7 +4,6 @@ import 'register_state.dart';
 class RegisterCubit extends Cubit<RegisterState> {
   RegisterCubit() : super(const RegisterState());
 
-  // Email handling
   void emailChanged(String value) {
     final regex = RegExp(r"^[^@]+@[^@]+\.[^@]+");
     String? error;
