@@ -20,7 +20,6 @@ The app contains three main screens:
 - State management
 - API service  
 ✔️ API integration using **ReqRes**  
-✔️ Git version control with structured commits  
 
 ---
 
