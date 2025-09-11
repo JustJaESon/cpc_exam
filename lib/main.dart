@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app.dart';
-import 'components/service_locator/injection_container.dart';
+import 'components/core/service_locator/injection_container.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

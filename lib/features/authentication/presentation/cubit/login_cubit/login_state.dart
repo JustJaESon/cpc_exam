@@ -1,10 +1,16 @@
-class LoginState {
+import 'package:equatable/equatable.dart';
+
+enum LoginStatus { initial, loading, success, failure, invalid }
+
+class LoginState extends Equatable {
   final String email;
   final String password;
   final bool isPasswordVisible;
   final String? emailError;
   final String? passwordError;
   final bool hasAgreed;
+  final LoginStatus status;
+  final String? loginError;
 
   const LoginState({
     this.email = '',
@@ -13,6 +19,8 @@ class LoginState {
     this.emailError,
     this.passwordError,
     this.hasAgreed = false,
+    this.status = LoginStatus.initial,
+    this.loginError,
   });
 
   LoginState copyWith({
@@ -22,6 +30,8 @@ class LoginState {
     Object? emailError = _noChange,
     Object? passwordError = _noChange,
     bool? hasAgreed,
+    LoginStatus? status,
+    Object? loginError = _noChange,
   }) {
     return LoginState(
       email: email ?? this.email,
@@ -33,6 +43,9 @@ class LoginState {
           ? this.passwordError
           : passwordError as String?,
       hasAgreed: hasAgreed ?? this.hasAgreed,
+      status: status ?? this.status,
+      loginError:
+          loginError == _noChange ? this.loginError : loginError as String?,
     );
   }
 
@@ -45,4 +58,16 @@ class LoginState {
         email.isNotEmpty &&
         password.isNotEmpty;
   }
+
+  @override
+  List<Object?> get props => [
+        email,
+        password,
+        isPasswordVisible,
+        emailError,
+        passwordError,
+        hasAgreed,
+        status,
+        loginError,
+      ];
 }

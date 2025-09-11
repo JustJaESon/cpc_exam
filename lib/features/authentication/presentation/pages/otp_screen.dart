@@ -62,12 +62,9 @@ class OtpScreen extends StatelessWidget {
                         isEnabled: isEnabled,
                         state: state,
                         func: () {
-                          final isValid =
-                              context.read<OtpCubit>().validateOtp(state.otp!);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(
-                                  isValid ? "OTP Verified ✅" : "Invalid OTP ❌"),
+                              content: Text("OTP Verified ✅"),
                             ),
                           );
                         },

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class LoginButtonWidget extends StatelessWidget {
   final bool isEnabled;
-  final VoidCallback? onPressed; // <-- add this
+  final VoidCallback? onPressed;
   final String text;
 
   const LoginButtonWidget({

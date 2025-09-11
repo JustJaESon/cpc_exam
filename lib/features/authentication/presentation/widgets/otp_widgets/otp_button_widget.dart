@@ -44,14 +44,11 @@ class OtpButtonWidget extends StatelessWidget {
             ),
           ],
         ),
-
         LoginButtonWidget(
           onPressed: isEnabled ? func : null,
           isEnabled: isEnabled,
           text: "Next",
         ),
-
-        // Resend Code Button
         TextButton(
           onPressed: state.canResend
               ? () => context.read<OtpCubit>().resendOtp()

@@ -1,8 +1,16 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../../components/core/error/failure.dart';
+import '../../../../homescreen/presentation/pages/home_screen.dart';
+import '../../../domain/usecases/login_usecase.dart';
 import 'login_state.dart';
 
+import 'package:dartz/dartz.dart';
+
 class LoginCubit extends Cubit<LoginState> {
-  LoginCubit() : super(const LoginState());
+  final LoginUsecase loginUsecase;
+
+  LoginCubit(this.loginUsecase) : super(const LoginState());
 
   void emailChanged(String value) {
     emit(state.copyWith(
@@ -36,7 +44,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   String? _validatePassword(String password) {
     if (password.isEmpty) return "Ensure that you're entering the password";
-    if (password.length < 6) return "Password must be at least 6 characters";
+    if (password.length < 8) return "Password must be at least 8 characters";
     return null;
   }
 
@@ -50,5 +58,56 @@ class LoginCubit extends Cubit<LoginState> {
 
   void toggleAgreement(bool value) {
     emit(state.copyWith(hasAgreed: value));
+  }
+
+  Future<void> login(BuildContext context) async {
+    if (!validateForm()) return;
+
+    emit(state.copyWith(status: LoginStatus.loading));
+
+    final Either<Failure, String> result = await loginUsecase.execute(
+      email: state.email,
+      password: state.password,
+    );
+
+    result.fold(
+      (failure) {
+        emit(state.copyWith(
+          status: LoginStatus.failure,
+          loginError: failure.message,
+        ));
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(failure.message),
+            backgroundColor: Colors.red,
+          ),
+        );
+      },
+      (token) async {
+        emit(state.copyWith(status: LoginStatus.success));
+        await showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => AlertDialog(
+            title: const Text("Login Successful"),
+            content: const Text("You have logged in successfully."),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(context).pop();
+                },
+                child: const Text("OK"),
+              ),
+            ],
+          ),
+        );
+
+        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(builder: (_) => const HomeScreen()),
+        );
+      },
+    );
   }
 }

@@ -4,6 +4,7 @@ import 'package:cpc_exam/features/authentication/presentation/pages/login_screen
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../components/core/service_locator/injection_container.dart';
 import '../cubit/register_cubit/register_cubit.dart';
 import '../widgets/register_widgets/email_step_widget.dart';
 import '../widgets/register_widgets/otp_step_widget.dart';
@@ -17,48 +18,51 @@ class RegisterScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => RegisterCubit()),
+        BlocProvider(create: (_) => RegisterCubit(sl())),
         BlocProvider(create: (context) => OtpCubit()),
       ],
-      child: Scaffold(
-        resizeToAvoidBottomInset: true,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-            child: Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(
-                    child: BlocBuilder<RegisterCubit, RegisterState>(
-                      builder: (context, state) {
-                        switch (state.step) {
-                          case RegisterStep.email:
-                            return const EmailStepWidget();
-                          case RegisterStep.otp:
-                            return const OtpStepWidget();
-                          case RegisterStep.password:
-                            return const PasswordStepWidget();
-                        }
+      child: PopScope(
+        canPop: false,
+        child: Scaffold(
+          resizeToAvoidBottomInset: true,
+          body: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: BlocBuilder<RegisterCubit, RegisterState>(
+                        builder: (context, state) {
+                          switch (state.step) {
+                            case RegisterStep.email:
+                              return const EmailStepWidget();
+                            case RegisterStep.otp:
+                              return const OtpStepWidget();
+                            case RegisterStep.password:
+                              return const PasswordStepWidget();
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10, bottom: 10),
+                    child: SignInSignUpWidget(
+                      text: 'Already have an account?',
+                      buttonText: 'Sign In',
+                      func: () {
+                        Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginScreen(),
+                          ),
+                        );
                       },
                     ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: 10, bottom: 10),
-                  child: SignInSignUpWidget(
-                    text: 'Already have an account?',
-                    buttonText: 'Sign In',
-                    func: () {
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const LoginScreen(),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

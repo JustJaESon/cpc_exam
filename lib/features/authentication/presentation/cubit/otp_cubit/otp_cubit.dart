@@ -14,10 +14,6 @@ class OtpCubit extends Cubit<OtpState> {
     emit(state.copyWith(otp: value));
   }
 
-  bool validateOtp(String otp) {
-    return otp == "333333";
-  }
-
   void _startTimer() {
     _timer?.cancel();
     emit(state.copyWith(secondsRemaining: 300, canResend: false));

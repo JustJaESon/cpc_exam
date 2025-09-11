@@ -2,18 +2,18 @@ import 'package:equatable/equatable.dart';
 
 enum RegisterStep { email, otp, password }
 
+enum RegisterStatus { initial, loading, success, failure }
+
 class RegisterState extends Equatable {
   final RegisterStep step;
   final String email;
   final String? emailError;
   final String otp;
-  final bool isOtpVerified;
 
   final String password;
   final String? passwordError;
   final bool isPasswordVisible;
 
-  // 4 validation booleans
   final bool isMinLengthValid;
   final bool hasCapitalLetter;
   final bool hasNumber;
@@ -21,12 +21,14 @@ class RegisterState extends Equatable {
 
   final bool canProceed;
 
+  final RegisterStatus status;
+  final String? registerError;
+
   const RegisterState({
     this.step = RegisterStep.email,
     this.email = '',
     this.emailError,
     this.otp = '',
-    this.isOtpVerified = false,
     this.password = '',
     this.passwordError,
     this.isPasswordVisible = false,
@@ -35,6 +37,8 @@ class RegisterState extends Equatable {
     this.hasNumber = false,
     this.hasValidCharacters = false,
     this.canProceed = false,
+    this.status = RegisterStatus.initial,
+    this.registerError,
   });
 
   RegisterState copyWith({
@@ -42,7 +46,6 @@ class RegisterState extends Equatable {
     String? email,
     String? emailError,
     String? otp,
-    bool? isOtpVerified,
     String? password,
     String? passwordError,
     bool? isPasswordVisible,
@@ -51,13 +54,14 @@ class RegisterState extends Equatable {
     bool? hasNumber,
     bool? hasValidCharacters,
     bool? canProceed,
+    RegisterStatus? status,
+    String? registerError,
   }) {
     return RegisterState(
       step: step ?? this.step,
       email: email ?? this.email,
       emailError: emailError,
       otp: otp ?? this.otp,
-      isOtpVerified: isOtpVerified ?? this.isOtpVerified,
       password: password ?? this.password,
       passwordError: passwordError,
       isPasswordVisible: isPasswordVisible ?? this.isPasswordVisible,
@@ -66,6 +70,8 @@ class RegisterState extends Equatable {
       hasNumber: hasNumber ?? this.hasNumber,
       hasValidCharacters: hasValidCharacters ?? this.hasValidCharacters,
       canProceed: canProceed ?? this.canProceed,
+      status: status ?? this.status,
+      registerError: registerError,
     );
   }
 
@@ -75,7 +81,6 @@ class RegisterState extends Equatable {
         email,
         emailError,
         otp,
-        isOtpVerified,
         password,
         passwordError,
         isPasswordVisible,
@@ -84,5 +89,7 @@ class RegisterState extends Equatable {
         hasNumber,
         hasValidCharacters,
         canProceed,
+        status,
+        registerError,
       ];
 }
